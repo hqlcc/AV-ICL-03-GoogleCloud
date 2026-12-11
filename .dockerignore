@@ -1,0 +1,12 @@
+node_modules
+npm-debug.log
+.env
+.env.*
+!.env.example
+*.json.key
+service-account*.json
+test
+postman
+.git
+.gitignore
+README.md
