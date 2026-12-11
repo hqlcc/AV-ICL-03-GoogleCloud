@@ -2,6 +2,46 @@
 
 API REST em **Node.js + Express** para registrar e consultar receitas e despesas, com dados no **Firebase Firestore**, análises inteligentes com o **Google Gemini** e publicação no **Google Cloud Run**.
 
+## 🚀 API publicada (Cloud Run)
+
+**URL base:** https://api-financas-356863425046.southamerica-east1.run.app
+
+| O que testar | Como |
+|---|---|
+| Lista de endpoints | abra no navegador: [`/`](https://api-financas-356863425046.southamerica-east1.run.app/) |
+| Integração com o Gemini | abra no navegador: [`/api/ia/teste`](https://api-financas-356863425046.southamerica-east1.run.app/api/ia/teste) |
+| Saldo / resumo / categorias | [`/api/financeiro/saldo`](https://api-financas-356863425046.southamerica-east1.run.app/api/financeiro/saldo) · [`/api/financeiro/resumo`](https://api-financas-356863425046.southamerica-east1.run.app/api/financeiro/resumo) · [`/api/financeiro/categorias`](https://api-financas-356863425046.southamerica-east1.run.app/api/financeiro/categorias) |
+| Análise inteligente do mês | [`/api/ia/analisar?mes=12&ano=2026`](https://api-financas-356863425046.southamerica-east1.run.app/api/ia/analisar?mes=12&ano=2026) |
+| Todos os endpoints (POST, PUT, DELETE) | importe [`postman/financas.postman_collection.json`](postman/financas.postman_collection.json) no Postman ou Insomnia: ela já aponta para a URL acima |
+
+Sugestão de roteiro no Postman: **Cadastrar receita (salário)** → **Cadastrar movimentação** → **Classificar e salvar** → **Resumo** → **Despesas por categoria** → **Análise do mês**.
+
+Exemplo de classificação inteligente com `curl`:
+
+```bash
+curl -X POST https://api-financas-356863425046.southamerica-east1.run.app/api/ia/classificar \
+  -H "Content-Type: application/json" \
+  -d '{"descricao":"Paguei 120 reais em uma pizzaria"}'
+```
+
+Resposta obtida:
+
+```json
+{ "tipo": "DESPESA", "valor": 120, "categoria": "ALIMENTACAO", "descricao": "Pizzaria", "data": "2026-12-10" }
+```
+
+### Requisitos do enunciado × implementação
+
+| Requisito | Onde |
+|---|---|
+| 3.1 CRUD de movimentações no Firestore | `src/routes/movimentacoes.js`, `src/repositories/firestoreRepository.js` |
+| 3.2 Saldo, resumo e categorias (cálculos no backend) | `src/routes/financeiro.js`, `src/services/financeiroService.js` |
+| 3.3 Classificação com Gemini + validação da resposta | `POST /api/ia/classificar` → `src/services/iaService.js` |
+| 3.3 Análise do período com Gemini | `GET /api/ia/analisar` → `src/services/iaService.js` |
+| Etapa 4 – módulo `gemini.js` | `src/gemini.js` |
+| Etapa 5 – rota de teste | `GET /api/ia/teste` |
+| 5. Cloud Run + Secret Manager + permissões do Firebase | seção [Publicação no Google Cloud Run](#publicação-no-google-cloud-run) |
+
 ## Estrutura
 
 ```
